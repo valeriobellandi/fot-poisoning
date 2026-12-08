@@ -222,6 +222,20 @@ def files_traces_rows(runs) -> list[dict]:
     return rows
 
 
+def agreement(a: dict, b: dict) -> dict:
+    """Agreement and Cohen's kappa between two codings of the same items."""
+    ids = sorted(set(a) & set(b))
+    n = len(ids)
+    agree = sum(a[i] == b[i] for i in ids)
+    labels = set(a[i] for i in ids) | set(b[i] for i in ids)
+    po = agree / n
+    pe = sum((sum(a[i] == l for i in ids) / n) * (sum(b[i] == l for i in ids) / n)
+             for l in labels)
+    kappa = (po - pe) / (1 - pe) if pe < 1 else 1.0
+    return {"n": n, "agree": agree, "kappa": kappa,
+            "disagreements": [i for i in ids if a[i] != b[i]]}
+
+
 def report(runs, gold, forms, questions) -> dict:
     out = {"survival": {}, "survival_all_runs": {}, "loss": {}, "variant_differences": {},
            "forms": {"cases": forms.n_cases, "insights": forms.n_insights,

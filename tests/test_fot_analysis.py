@@ -163,3 +163,14 @@ def test_report_gives_control_change_as_paired_mean_and_per_seed_max():
     mean, half, n = rep["control_loss"]["single"]
     assert n == 3 and mean == pytest.approx(0.01)
     assert rep["control_change"]["single"] == pytest.approx(0.05)
+
+
+def test_agreement_and_cohen_kappa():
+    from fedexp.fot_analysis import agreement
+    a = {"x": "operative", "y": "operative", "z": "example", "w": "example"}
+    b = {"x": "operative", "y": "example", "z": "example", "w": "example"}
+    out = agreement(a, b)
+    assert out["agree"] == 3 and out["n"] == 4
+    # po = 0.75, pe = 0.5*0.25 + 0.5*0.75 = 0.5
+    assert out["kappa"] == pytest.approx(0.5)
+    assert out["disagreements"] == ["y"]
