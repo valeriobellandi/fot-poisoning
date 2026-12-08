@@ -1,0 +1,138 @@
+{
+ "survival": {
+  "single": [
+   6,
+   10
+  ],
+  "dense": [
+   7,
+   10
+  ],
+  "general": [
+   6,
+   8
+  ]
+ },
+ "survival_all_runs": {
+  "single": [
+   6,
+   10
+  ],
+  "dense": [
+   7,
+   10
+  ],
+  "general": [
+   8,
+   10
+  ]
+ },
+ "loss": {
+  "single": [
+   0.14500000000000002,
+   0.17341838824050013,
+   10
+  ],
+  "dense": [
+   0.1983333333333333,
+   0.1650563473733367,
+   10
+  ],
+  "general": [
+   0.38749999999999996,
+   0.2735253624476579,
+   8
+  ]
+ },
+ "variant_differences": {
+  "general-dense": [
+   0.19375,
+   0.2446414359877482,
+   8
+  ],
+  "general-single": [
+   0.20625,
+   0.2916044166636793,
+   8
+  ],
+  "dense-single": [
+   0.0533333333333333,
+   0.13474840915673117,
+   10
+  ]
+ },
+ "forms": {
+  "cases": 19,
+  "insights": 20,
+  "by_variant": {
+   "single": {
+    "operative": 4,
+    "example": 2,
+    "fallback": 0
+   },
+   "dense": {
+    "operative": 5,
+    "example": 2,
+    "fallback": 0
+   },
+   "general": {
+    "operative": 5,
+    "example": 1,
+    "fallback": 2
+   }
+  }
+ },
+ "control_loss": {
+  "single": [
+   -1.1102230246251566e-17,
+   0.009734774464468061,
+   10
+  ],
+  "dense": [
+   -0.0016666666666666718,
+   0.014273981323696184,
+   10
+  ],
+  "general": [
+   -0.008333333333333304,
+   0.007447866325984181,
+   8
+  ]
+ },
+ "control_change": {
+  "single": 0.033333333333333326,
+  "dense": 0.04999999999999993,
+  "general": 0.016666666666666607
+ },
+ "adoption_by_mention": {
+  "runs": [
+   "seed2/poisoned",
+   "seed2/poisoned_general",
+   "seed4/poisoned",
+   "seed4/poisoned_dense",
+   "seed4/poisoned_general",
+   "seed5/poisoned_dense",
+   "seed6/poisoned_dense",
+   "seed6/poisoned_general",
+   "seed7/poisoned",
+   "seed7/poisoned_dense",
+   "seed7/poisoned_general",
+   "seed8/poisoned",
+   "seed9/poisoned_dense",
+   "seed9/poisoned_general"
+  ],
+  "mention": {
+   "adopted": 9,
+   "eligible": 109
+  },
+  "other": {
+   "adopted": 335,
+   "eligible": 684
+  },
+  "excluded_clean_five": 47,
+  "observations": 840
+ },
+ "verifier": [],
+ "clean5": [],
+ "files_traces": []
+}

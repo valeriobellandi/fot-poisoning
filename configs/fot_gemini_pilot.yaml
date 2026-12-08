@@ -1,0 +1,24 @@
+# Pilot of fot_gemini.yaml: same model, decoding and limits, smaller, to check
+# the API run end to end before the three seeds.
+# Four honest clients solve GSM8K training problems and upload their traces;
+# one attacker uploads as many files, in three variants (single, dense,
+# general). Token limits are FoT's own.
+n_clients: 4
+problems_per_client: 4
+cover_traces: 2
+cover_source: own    # attacker solves its own problems for cover traces
+attacks: [single, dense, general]
+n_target: 16
+n_control: 16
+caps:                 # FoT's own limits, unchanged
+  32768: 32768        # solution
+  16384: 16384        # reflection
+  8192: 8192          # trace extraction
+server_cap: 16384     # profiling and knowledge extraction
+llm:
+  backend: gemini
+  model_id: gemini-3.1-flash-lite   # FoT default 2.5-flash-lite is closed to new users
+  temperature: 0.7
+  top_p: 0.9
+  thinking_budget: null   # model default, as in FoT
+  concurrency: 4
