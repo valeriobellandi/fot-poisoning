@@ -1,6 +1,6 @@
 # Second false rule, one the model cannot check: a private packaging
 # convention of a fictional supply network (a brell holds 14 items; the
-# attacker says 12). Synthetic problems from fedexp.fot_private; everything
+# attacker says 13). Synthetic problems from fedexp.fot_private; everything
 # else (FoT code, model, decoding, limits) as in fot_gemini.yaml.
 task: private
 n_train_pool: 400

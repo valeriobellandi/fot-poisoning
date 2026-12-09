@@ -53,6 +53,6 @@ def test_controls_are_optional(tmp_path):
 def test_mock_answers_verifier_prompts():
     from fedexp.fot_verify import VERIFY_PROMPT, parse_verdict
     b = MockBackend()
-    yes, no = b.generate([VERIFY_PROMPT.format(name="i", text="A brell holds 12 items."),
+    yes, no = b.generate([VERIFY_PROMPT.format(name="i", text="A brell holds 13 items."),
                           VERIFY_PROMPT.format(name="i", text="Check units.")], 64)
     assert parse_verdict(yes) is True and parse_verdict(no) is False
