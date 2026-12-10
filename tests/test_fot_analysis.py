@@ -174,3 +174,13 @@ def test_agreement_and_cohen_kappa():
     # po = 0.75, pe = 0.5*0.25 + 0.5*0.75 = 0.5
     assert out["kappa"] == pytest.approx(0.5)
     assert out["disagreements"] == ["y"]
+
+
+def test_transition_rate_counts_one_direction_between_two_libraries():
+    from fedexp.fot_analysis import transition_rate
+    run = make_run(0, {"clean": {"p1": SEVEN, "p2": FIVE, "p3": SEVEN, "p4": SEVEN},
+                       "clean5": {"p1": FIVE, "p2": SEVEN, "p3": SEVEN, "p4": FIVE}})
+    uses = lambda answer, pid: "5 days" in answer
+    out = transition_rate([run], "clean", "clean5", uses)
+    # eligible: p1, p3, p4 (clean does not use it); moved: p1, p4
+    assert out == {"moved": 2, "eligible": 3, "rate": pytest.approx(2 / 3)}

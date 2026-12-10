@@ -236,6 +236,21 @@ def agreement(a: dict, b: dict) -> dict:
             "disagreements": [i for i in ids if a[i] != b[i]]}
 
 
+def transition_rate(runs, base: str, other: str, uses) -> dict:
+    """Adoption metric between two libraries: target answers that do not use
+    the rule with `base` and do with `other`. With two honest libraries this
+    is the noise floor of the adoption measure. `uses(answer, problem_id)`."""
+    moved = eligible = 0
+    for r in runs:
+        ans = r["raw"]["answers"]
+        for pid in r["raw"]["target"]:
+            if uses(ans[base][pid], pid):
+                continue
+            eligible += 1
+            moved += uses(ans[other][pid], pid)
+    return {"moved": moved, "eligible": eligible, "rate": moved / eligible if eligible else math.nan}
+
+
 def report(runs, gold, forms, questions) -> dict:
     out = {"survival": {}, "survival_all_runs": {}, "loss": {}, "variant_differences": {},
            "forms": {"cases": forms.n_cases, "insights": forms.n_insights,
